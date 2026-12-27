@@ -31,7 +31,7 @@ facilities:
 
 demand:
   n_points: 400                  # candidate call locations snapped to the road network
-  population_csv: data/manual/kelurahan_population.csv   # optional; kelurahan -> kemantren population (Disdukcapil 2026)
+  population_csv: data/manual/kelurahan_population.csv   # optional; kelurahan -> kemantren population (Disdukcapil data in BPS, Kota Yogyakarta Dalam Angka 2026)
   kelurahan_admin_level: "7"     # OSM admin level of kelurahan in Indonesia
 
 fleet:

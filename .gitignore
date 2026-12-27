@@ -8,8 +8,8 @@ data/osm_cache/
 data/processed_backup_*/
 results/quick/
 
-# proposal drafts: contain student names and IDs
-docs/Proposal_*
+# documents (report, slides, notes, guide): kept locally only
+docs/
 
 # Office lock files
 ~$*

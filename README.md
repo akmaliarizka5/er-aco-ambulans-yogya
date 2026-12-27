@@ -4,18 +4,18 @@ KKPM project: validating **ER-ACO** (Métwalli, Fathy, Khatab & Shalash, 2026, *
 emergency-medical-services setting in Kota Yogyakarta, and extending it from one static snapshot to a
 **dynamic** dispatcher.
 
-Full step-by-step setup: **[docs/deploy_guide.html](docs/deploy_guide.html)** (open it in a browser).
-
 ## Quick start
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/generate_data.py      # downloads the real OSM road network (internet, 2–5 min)
 python dashboard/app.py              # open http://127.0.0.1:5000
 python scripts/run_experiments.py    # E1–E6 tables in results/ (add --quick for a smoke test)
 ```
+
+The dataset used for the results is included in `data/processed/`. Run `python scripts/generate_data.py`
+(internet, 2–5 min) only after changing `config.yaml` or `data/manual/`, because it overwrites that dataset.
 
 ## Data
 
@@ -24,7 +24,7 @@ python scripts/run_experiments.py    # E1–E6 tables in results/ (add --quick f
 | Road network | OpenStreetMap via OSMnx (`network_type="drive"`, largest strongly connected component) |
 | Travel time | edge length ÷ speed of its road type (`config.yaml → speed_by_road_type`), shortest paths with Dijkstra (networkx). OSM `maxspeed` tags are ignored so every speed is a stated assumption. Asymmetric: one-way streets respected |
 | Facilities | `data/manual/facilities_manual.csv` (PSC 119, 11 general hospitals, 18 puskesmas; blank coordinates are geocoded with Nominatim). OSM `amenity=hospital` can be added with `include_osm_hospitals: true` |
-| Call locations | 400 demand points on the road network, placed per kelurahan and weighted by kemantren population (split over its kelurahan by road-node count) if `data/manual/kelurahan_population.csv` is filled, otherwise by road density |
+| Call locations | 400 demand points on the road network, placed per kelurahan and weighted by kemantren population (Disdukcapil data in BPS, *Kota Yogyakarta Dalam Angka 2026*; split over its kelurahan by road-node count) if `data/manual/kelurahan_population.csv` is filled, otherwise by road density |
 | Calls | synthetic stream: 30 normal days, plus 30 test and 10 tuning days at each peak level (150 / 200 / 250 calls per day), hourly profile, urgency shares, on-scene and handover times (all in `config.yaml`, marked ASSUMPTION) |
 | Snapshots | 160 static Dispatch-Yogya instances: 3×5, 5×10, 6×15, 8×20 (30 test + 10 tuning each) |
 
@@ -45,9 +45,9 @@ call of ambulances that are free now is committed.
 |---|---|---|
 | Nearest available | – | – |
 | ACO cold start | reset to τ₀ | none |
-| ER-ACO cold start | reset to τ₀ | restarted |
 | ACO warm start | carried over | none |
-| **ER-ACO warm + re-ignite** | carried over: served pairs dropped, new pairs τ₀, others `carry·τ + (1−carry)·τ₀` | restarted (t = 0, λ = λ₀) |
+| ER-ACO cold start | reset to τ₀ | restarted |
+| **ER-ACO warm start** (proposed) | carried over: served pairs dropped, new pairs τ₀, others `carry·τ + (1−carry)·τ₀` | restarted (t = 0, λ = λ₀) |
 
 ## Repository
 
@@ -63,7 +63,6 @@ scripts/generate_data.py    OSM download, travel-time matrix, calls, snapshots
 scripts/run_experiments.py  E1–E6 → results/*.csv
 dashboard/                  Flask app (Leaflet map, Chart.js charts; libraries bundled)
 tests/                      pytest checks on small instances
-docs/deploy_guide.html      step-by-step local deployment
 ```
 
 ## Experiments

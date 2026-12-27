@@ -142,7 +142,7 @@ def e1(ex, w, c):
     snaps = [s for size in SIZES for s in [x for x in snaps if x["size"] == size][:c["tune_snaps"]]]
     jobs += [job("dispatch", {"problem": "dispatch", "level": s["size"], "gamma": g, "case": s["id"], "snapshot": s["id"]},
                  BASE.replace(gamma=g), TUNE_SEED + k) for g in GAMMAS for s in snaps for k in range(c["seeds"])]
-    jobs += [job("dynamic", {"problem": "dynamic", "level": lv, "gamma": g, "case": d, "day": d, "method": "warm_er"},
+    jobs += [job("dynamic", {"problem": "dynamic", "level": lv, "gamma": g, "case": d, "day": d, "method": "warm_er_aco"},
                  BASE.replace(gamma=g, n_iter=DYN_ITER), TUNE_SEED + k, c["carry"])
              for g in GAMMAS for lv, ds in c["tune_days"].items() for d in ds for k in range(c["seeds"])]
     runs = run_all(ex, jobs, "E1")
@@ -227,9 +227,9 @@ def e5(ex, w, c, g):
     tests = []
     for lv, d in med.sort_values("level").groupby("level"):
         t = d.pivot(index="day", columns="method", values="cost")
-        for b in ("warm_aco", "nearest", "cold_aco", "cold"):
+        for b in ("warm_aco", "nearest", "cold_aco", "cold_er_aco"):
             tests.append({"family": "main" if b == "warm_aco" else "secondary", "level": lv,
-                          "A": METHOD_LABELS["warm_er"], "B": METHOD_LABELS[b], **paired_test(t["warm_er"], t[b])})
+                          "A": METHOD_LABELS["warm_er_aco"], "B": METHOD_LABELS[b], **paired_test(t["warm_er_aco"], t[b])})
     tests = add_holm(tests)
     sm["method"] = sm.method.map(METHOD_LABELS)
     save("E5_dynamic", sm, runs, tests.sort_values("family", kind="stable"))
@@ -267,8 +267,10 @@ def e6(w, c, gb):
     sm = runs.groupby(["problem", "method"], sort=False).ms.median().rename("median_ms").reset_index()
     sm["note"] = "measured"
     rate = sm.loc[sm.method == "Brute force", "median_ms"].iloc[0] / (math.factorial(5) * 3 ** 5)
-    est = [{"problem": f"Dispatch {s}", "method": "Brute force", "median_ms": rate * math.factorial(m) * k ** m,
-            "note": f"estimated: {math.factorial(m) * k ** m:.1e} plans"}
+    # the program checks M!*K^M combinations, some of them the same plan; the estimate counts each plan once
+    plans = lambda k, m: math.factorial(m) * math.comb(m + k - 1, k - 1)  # noqa: E731
+    est = [{"problem": f"Dispatch {s}", "method": "Brute force", "median_ms": rate * plans(k, m),
+            "note": f"estimated: {plans(k, m):.1e} different plans"}
            for s in SIZES[1:] for k, m in [map(int, s.split("x"))]]
     sm = pd.concat([sm, pd.DataFrame(est)], ignore_index=True)
     ref = sm[sm.method.isin(["ACO standard", METHOD_LABELS["warm_aco"]])].set_index("problem").median_ms

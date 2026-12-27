@@ -6,12 +6,12 @@
 <title>ER-ACO Ambulance Dispatching · Kota Yogyakarta</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%2314A39A%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23FDD402%27/%3E%3C/svg%3E">
 </head>
 <body>
 <header>
   <div class="brand">
-    <span class="dot"></span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 24" width="30" height="23"><path d="M2 3h16v14H2zM18 8h6l5 5v4H18z" fill="#fff"/><path d="M8.7 5.5h2.6v2.7H14v2.6h-2.7v2.7H8.7v-2.7H6V8.2h2.7z" fill="#D92D3A"/><circle cx="8" cy="18.5" r="3" fill="#FDD402" stroke="#00305A" stroke-width="1.5"/><circle cx="23" cy="18.5" r="3" fill="#FDD402" stroke="#00305A" stroke-width="1.5"/></svg></span>
     <div>
       <div class="title">ER-ACO Ambulance Dispatching</div>
       <div class="subtitle">Kota Yogyakarta · KKPM project</div>
@@ -31,82 +31,81 @@
   <aside id="sidebar">
     <!-- ============ OVERVIEW ============ -->
     <section class="panel" data-panel="overview">
-      <h2>Dataset</h2>
-      <p class="hint">Real places and roads, with simulated emergency calls. Settings are in <code>config.yaml</code>.</p>
-      <h3>Data sources</h3>
-      <div id="ov-sources" class="sources"></div>
-      <h3>Dataset size</h3>
+      <h2>Data &amp; Map</h2>
+      <p class="hint">Road and facility data are real. Emergency calls are simulated.</p>
       <div id="ov-kpis" class="kpis"></div>
       <h3>Map layers</h3>
-      <label><input type="checkbox" id="ly-fac" checked> Health facilities</label>
-      <label><input type="checkbox" id="ly-bases" checked> Ambulance bases</label>
-      <label><input type="checkbox" id="ly-demand" checked> Call demand points</label>
+      <label class="check"><input type="checkbox" id="ly-fac" checked> Health facilities</label>
+      <label class="check"><input type="checkbox" id="ly-bases" checked> Ambulance bases</label>
+      <label class="check"><input type="checkbox" id="ly-demand" checked> Demand points</label>
+      <h3>Data sources</h3>
+      <dl id="ov-sources" class="facts"></dl>
       <h3>Assumptions</h3>
-      <p class="hint">Values we chose because no local PSC 119 records are public.</p>
-      <div id="ov-assump" class="assump"></div>
+      <dl id="ov-assump" class="facts"></dl>
+      <details>
+        <summary>Assumed speed by road type</summary>
+        <dl id="ov-speeds" class="facts"></dl>
+      </details>
     </section>
 
     <!-- ============ TSP ============ -->
     <section class="panel hidden" data-panel="tsp">
       <h2>Routing · TSP-Yogya</h2>
-      <p class="hint"><b>The problem.</b> Travelling Salesman Problem: start at PSC 119, visit every health facility exactly once, and return to the start with the shortest total travel time. Call locations are not part of this tour.</p>
-      <p class="hint"><b>What it checks.</b> Whether fading noise helps ants find a shorter route on real Yogyakarta roads, using the same kind of problem as the ER-ACO paper. It is an algorithm test, not a real ambulance trip.</p>
+      <div class="brief"><h4>Problem</h4><p>Travelling Salesman Problem (TSP): determine the route that departs from PSC 119, visits every health facility exactly once, and returns to PSC 119 with the minimum total travel time.</p><h4>Goals</h4><p>To compare ER-ACO with standard ACO on the Yogyakarta road network, using the same type of problem as the reference paper. The route is an algorithm benchmark and does not represent an ambulance trip.</p></div>
       <label>Method
         <select id="tsp-method">
-          <option value="all">Compare all three</option>
+          <option value="all">All methods (comparison)</option>
           <option value="aco">ACO standard</option>
-          <option value="er1">ER-ACO, γ = 1</option>
-          <option value="best">ER-ACO, optimal γ</option>
+          <option value="er1">ER-ACO (γ = 1)</option>
+          <option value="best">ER-ACO (optimal γ)</option>
         </select>
       </label>
       <p class="mdesc" id="tsp-mdesc"></p>
-            <label>Node set
+      <label>Node set
         <select id="tsp-set">
-          <option value="all">All facilities</option>
+          <option value="all">All facilities (30 nodes)</option>
           <option value="puskesmas">PSC + RSUD + puskesmas (20 nodes)</option>
         </select>
       </label>
-      <button class="run" id="tsp-run">Run TSP</button>
+      <button class="run" id="tsp-run">Calculate route</button>
     </section>
 
     <!-- ============ DISPATCH ============ -->
     <section class="panel hidden" data-panel="dispatch">
       <h2>Dispatch snapshot</h2>
-      <p class="hint"><b>The problem.</b> Freeze one moment: some calls are waiting, and some ambulances are free while others are still busy. Decide which ambulance serves which call, and in what order.</p>
-      <p class="hint"><b>What it checks.</b> Which method finds the plan with the lowest cost, where cost = Σ urgency weight × response time. For 3×5, brute force tries all 29,160 plans and gives the true optimum. Larger sizes have too many plans (5×10 already has about 35 trillion).</p>
+      <div class="brief"><h4>Problem</h4><p>At a single point in time, several calls are waiting while some ambulances are available and others are in service. Determine which ambulance serves each call, and in what order.</p><h4>Goals</h4><p>To identify the method that produces the assignment with the lowest cost, defined as Σ urgency weight × response time. For size 3×5, results are also compared with the exact optimum obtained by brute force.</p></div>
       <label>Method
         <select id="dp-method">
-          <option value="all">Compare all three</option>
+          <option value="all">All methods (comparison)</option>
           <option value="aco">ACO standard</option>
-          <option value="er1">ER-ACO, γ = 1</option>
-          <option value="best">ER-ACO, optimal γ</option>
+          <option value="er1">ER-ACO (γ = 1)</option>
+          <option value="best">ER-ACO (optimal γ)</option>
         </select>
       </label>
       <p class="mdesc" id="dp-mdesc"></p>
-            <label>Size <select id="dp-size"></select></label>
+      <label>Size <select id="dp-size"></select></label>
       <label>Instance <select id="dp-inst"></select></label>
-      <button class="run" id="dp-run">Solve snapshot</button>
+      <button class="run" id="dp-run">Calculate assignment</button>
     </section>
 
     <!-- ============ SIM ============ -->
     <section class="panel hidden" data-panel="sim">
       <h2>Dynamic simulation</h2>
-      <p class="hint"><b>The problem.</b> Calls keep arriving during the day. Each time a call arrives or an ambulance becomes free (an <i>event</i>), the plan is made again. Only free ambulances are sent; the rest of the plan can still change.</p>
-      <p class="hint"><b>What it checks.</b> Whether remembering earlier plans (<i>warm start</i>) and adding fading noise (<i>ER-ACO</i>) give faster responses over a whole period.</p>
+      <div class="brief"><h4>Problem</h4><p>Calls arrive throughout the day. The assignment is recalculated at every event, that is, when a call arrives or an ambulance becomes available. Only available ambulances are dispatched.</p><h4>Goals</h4><p>To evaluate whether retaining pheromone between events (warm start) and adding decaying noise (ER-ACO) reduce response times over an extended period.</p></div>
       <label>Method
         <select id="sim-method"></select>
       </label>
       <div class="mdesc" id="sim-mdesc"></div>
-            <label>Day <select id="sim-day"></select></label>
+      <label>Day <select id="sim-day"></select></label>
       <div class="row">
         <label>Start hour <input type="number" id="sim-start" value="16" min="0" max="23"></label>
-        <label>Hours <input type="number" id="sim-hours" value="4" min="1" max="24"></label>
+        <label>Duration (hours) <input type="number" id="sim-hours" value="4" min="1" max="24"></label>
       </div>
       <div class="row">
         <label>Iterations / event <input type="number" id="sim-iter" value="30" min="5" max="200"></label>
         <label>Carry-over <input type="number" id="sim-carry" value="0.5" min="0" max="1" step="0.1"></label>
       </div>
-      <label id="sim-replay-row">Show decisions and replay for
+      <label id="sim-replay-row">Method shown in the event replay
         <select id="sim-replay"></select>
       </label>
       <button class="run" id="sim-run">Run simulation</button>
@@ -115,23 +114,23 @@
     <!-- ============ RESULTS ============ -->
     <section class="panel hidden" data-panel="results">
       <h2>Experiment results</h2>
-      <p class="hint">Averages over many runs from <code>python scripts/run_experiments.py</code>. Each experiment shows the results, the statistical test and what it means.</p>
-      <h3>How to read the tests</h3>
+      <p class="hint">Average results of repeated runs for experiments E1 to E6, with the corresponding statistical tests.</p>
+      <h3>Interpretation of tests</h3>
       <div class="hint">
-        <p><b>Wilcoxon signed-rank test:</b> used when both methods solved the same instances or days (E3, E5).</p>
-        <p><b>Mann-Whitney U test:</b> used for independent runs of one problem (E2).</p>
-        <p><b>p (Holm):</b> p-value corrected for making several comparisons. Below 0.05 = a significant difference.</p>
-        <p><b>Effect:</b> from −1 to 1. Positive = method A is better; near 0 = no real difference.</p>
+        <p><b>Wilcoxon signed-rank:</b> applied to paired results, where both methods solve the same instances or days (E3, E5).</p>
+        <p><b>Mann-Whitney U:</b> applied to independent runs of a single problem (E2).</p>
+        <p><b>p (Holm):</b> p-value adjusted for multiple comparisons. A value below 0.05 indicates a significant difference.</p>
+        <p><b>Effect:</b> ranges from −1 to 1. A positive value favours method A; a value near 0 indicates a negligible difference.</p>
       </div>
-      <button class="run" id="res-run">Refresh results</button>
+      <button class="run" id="res-run">Reload results</button>
     </section>
 
     <!-- ============ shared parameters ============ -->
     <section class="panel params" id="params">
-      <label id="gamma-row">Optimal γ <input type="number" id="p-gamma" value="5" step="1" min="0"></label>
+      <label id="gamma-row">γ (ER-ACO) <input type="number" id="p-gamma" value="5" step="1" min="0"></label>
       <p class="hint" id="gamma-note"></p>
       <details>
-        <summary>Advanced ACO settings</summary>
+        <summary>Advanced parameters</summary>
         <div class="row">
           <label>Ants <input type="number" id="p-ants" value="20" min="2"></label>
           <label id="iter-row">Iterations <input type="number" id="p-iter" value="100" min="5"></label>
@@ -148,7 +147,7 @@
   </aside>
 
   <section id="content">
-    <div id="map"></div>
+    <div id="mapwrap"><div id="map"></div></div>
     <div id="output"></div>
   </section>
 </main>

@@ -12,11 +12,12 @@ At each event with waiting calls:
      Everything else is re-planned at the next event.
 
 Methods
-  nearest   most urgent (then oldest) call gets the nearest free ambulance
-  cold_aco  standard ACO (no noise), pheromone reset to tau0 at every event
-  cold      ER-ACO, pheromone reset to tau0 at every event
-  warm_aco  standard ACO (no noise), pheromone carried over
-  warm_er   ER-ACO, pheromone carried over AND lambda restarted (t = 0) at every event
+  nearest      most urgent (then oldest) call gets the nearest free ambulance
+  cold_aco     standard ACO (no noise), pheromone reset to tau0 at every event
+  warm_aco     standard ACO (no noise), pheromone carried over
+  cold_er_aco  ER-ACO, pheromone reset to tau0 at every event
+  warm_er_aco  ER-ACO, pheromone carried over (proposed)
+In both ER-ACO methods the noise restarts (t = 0, lambda = lam0) at every event.
 
 Carry-over at each event: pairs of served calls are dropped, new pairs start at tau0,
 surviving pairs are pulled toward tau0:  tau <- carry * tau + (1 - carry) * tau0
@@ -30,13 +31,13 @@ import numpy as np
 
 from .aco import ACOParams, Amb, Call, solve_dispatch, transition_probs
 
-METHODS = ["nearest", "cold_aco", "cold", "warm_aco", "warm_er"]
+METHODS = ["nearest", "cold_aco", "warm_aco", "cold_er_aco", "warm_er_aco"]
 METHOD_LABELS = {
     "nearest": "Nearest available",
     "cold_aco": "ACO cold start",
-    "cold": "ER-ACO cold start",
     "warm_aco": "ACO warm start",
-    "warm_er": "ER-ACO warm + re-ignite",
+    "cold_er_aco": "ER-ACO cold start",
+    "warm_er_aco": "ER-ACO warm start",
 }
 
 
@@ -133,7 +134,7 @@ def simulate(D, calls, bases, method, p: ACOParams, seed=0, carry=0.5,
             commits = _nearest_decide(free, queue, D)
         else:
             init = None
-            if method in ("warm_aco", "warm_er") and tau_mem:
+            if method in ("warm_aco", "warm_er_aco") and tau_mem:
                 mean_t = float(np.mean([D[a.node, c.node] for a in amb_list for c in queue])) + 1.0
                 tau0 = 1.0 / (len(queue) * mean_t)
                 init = {key: carry * v + (1 - carry) * tau0 for key, v in tau_mem.items()}

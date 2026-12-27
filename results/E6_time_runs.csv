@@ -18,7 +18,7 @@ Dispatch 8x20,ER-ACO best g=10,667.28450008668
 "Dynamic, per event (200/day)",ACO cold start,66.3294252998399
 "Dynamic, per event (200/day)",ER-ACO cold start,70.64056966003825
 "Dynamic, per event (200/day)",ACO warm start,60.4894909192808
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,66.64819078755447
+"Dynamic, per event (200/day)",ER-ACO warm start,66.64819078755447
 TSP 30 nodes,ACO standard,324.0517000667751
 TSP 30 nodes,ER-ACO g=1,372.1555001102388
 TSP 30 nodes,ER-ACO best g=10,438.7554998975247
@@ -38,7 +38,7 @@ Dispatch 8x20,ER-ACO best g=10,679.6877000015229
 "Dynamic, per event (200/day)",ACO cold start,12.963731238414766
 "Dynamic, per event (200/day)",ER-ACO cold start,14.62195936619537
 "Dynamic, per event (200/day)",ACO warm start,12.40791719101253
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,14.31029687228147
+"Dynamic, per event (200/day)",ER-ACO warm start,14.31029687228147
 TSP 30 nodes,ACO standard,398.1964001432061
 TSP 30 nodes,ER-ACO g=1,404.38990015536547
 TSP 30 nodes,ER-ACO best g=10,380.38709992542863
@@ -58,7 +58,7 @@ Dispatch 8x20,ER-ACO best g=10,771.2387000210583
 "Dynamic, per event (200/day)",ACO cold start,13.648579991422594
 "Dynamic, per event (200/day)",ER-ACO cold start,16.618351422117225
 "Dynamic, per event (200/day)",ACO warm start,16.74305856493967
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,18.45338857466621
+"Dynamic, per event (200/day)",ER-ACO warm start,18.45338857466621
 TSP 30 nodes,ACO standard,471.2555001024157
 TSP 30 nodes,ER-ACO g=1,455.05809993483126
 TSP 30 nodes,ER-ACO best g=10,436.773199820891
@@ -78,7 +78,7 @@ Dispatch 8x20,ER-ACO best g=10,718.9085001591593
 "Dynamic, per event (200/day)",ACO cold start,17.60274382014695
 "Dynamic, per event (200/day)",ER-ACO cold start,19.29438629902083
 "Dynamic, per event (200/day)",ACO warm start,16.60279607657637
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,19.42444930797162
+"Dynamic, per event (200/day)",ER-ACO warm start,19.42444930797162
 TSP 30 nodes,ACO standard,339.68760003335774
 TSP 30 nodes,ER-ACO g=1,398.8936000969261
 TSP 30 nodes,ER-ACO best g=10,382.2307998780161
@@ -98,7 +98,7 @@ Dispatch 8x20,ER-ACO best g=10,714.7631999105215
 "Dynamic, per event (200/day)",ACO cold start,52.058775322856725
 "Dynamic, per event (200/day)",ER-ACO cold start,54.59406234130457
 "Dynamic, per event (200/day)",ACO warm start,51.35611248842906
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,52.849458036139424
+"Dynamic, per event (200/day)",ER-ACO warm start,52.849458036139424
 TSP 30 nodes,ACO standard,430.57309999130666
 TSP 30 nodes,ER-ACO g=1,414.83830008655787
 TSP 30 nodes,ER-ACO best g=10,424.25870010629296
@@ -118,7 +118,7 @@ Dispatch 8x20,ER-ACO best g=10,753.8398001343012
 "Dynamic, per event (200/day)",ACO cold start,73.06238071409514
 "Dynamic, per event (200/day)",ER-ACO cold start,75.21409999843641
 "Dynamic, per event (200/day)",ACO warm start,74.37432287765824
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,76.09517141688792
+"Dynamic, per event (200/day)",ER-ACO warm start,76.09517141688792
 TSP 30 nodes,ACO standard,374.3104001041502
 TSP 30 nodes,ER-ACO g=1,496.21160002425313
 TSP 30 nodes,ER-ACO best g=10,457.2594000492245
@@ -138,7 +138,7 @@ Dispatch 8x20,ER-ACO best g=10,689.459300134331
 "Dynamic, per event (200/day)",ACO cold start,11.027158213668127
 "Dynamic, per event (200/day)",ER-ACO cold start,10.687304483448614
 "Dynamic, per event (200/day)",ACO warm start,10.551371234186897
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,12.889696997520861
+"Dynamic, per event (200/day)",ER-ACO warm start,12.889696997520861
 TSP 30 nodes,ACO standard,397.9882998391986
 TSP 30 nodes,ER-ACO g=1,410.27799993753433
 TSP 30 nodes,ER-ACO best g=10,528.502400033176
@@ -158,7 +158,7 @@ Dispatch 8x20,ER-ACO best g=10,730.1020000595599
 "Dynamic, per event (200/day)",ACO cold start,13.291549158550925
 "Dynamic, per event (200/day)",ER-ACO cold start,14.253718656156275
 "Dynamic, per event (200/day)",ACO warm start,12.322899997876636
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,13.49482203486486
+"Dynamic, per event (200/day)",ER-ACO warm start,13.49482203486486
 TSP 30 nodes,ACO standard,423.543700017035
 TSP 30 nodes,ER-ACO g=1,425.7368000689894
 TSP 30 nodes,ER-ACO best g=10,432.6766000594944
@@ -178,7 +178,7 @@ Dispatch 8x20,ER-ACO best g=10,789.1061999835074
 "Dynamic, per event (200/day)",ACO cold start,22.12329205894281
 "Dynamic, per event (200/day)",ER-ACO cold start,23.1215640596929
 "Dynamic, per event (200/day)",ACO warm start,22.111790469064125
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,22.817453122115694
+"Dynamic, per event (200/day)",ER-ACO warm start,22.817453122115694
 TSP 30 nodes,ACO standard,391.38190005905926
 TSP 30 nodes,ER-ACO g=1,452.36500003375113
 TSP 30 nodes,ER-ACO best g=10,433.5890000220388
@@ -198,4 +198,4 @@ Dispatch 8x20,ER-ACO best g=10,806.8325000349432
 "Dynamic, per event (200/day)",ACO cold start,23.398784860601705
 "Dynamic, per event (200/day)",ER-ACO cold start,23.692107593612462
 "Dynamic, per event (200/day)",ACO warm start,22.229777610819063
-"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,23.98111211897975
+"Dynamic, per event (200/day)",ER-ACO warm start,23.98111211897975

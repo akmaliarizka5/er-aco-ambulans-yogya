@@ -135,13 +135,12 @@ def api_tsp():
         r = solve_tsp(D, p, seed=seed)
         ms = (time.perf_counter() - t0) * 1000
         tour = [idx[i] for i in r["tour"]]
-        path = []
-        for a, c in zip(tour, tour[1:] + tour[:1]):
-            path.extend(w.road_path(a, c))
+        legs = [{"path": w.road_path(a, c), "min": float(w.D[a, c])}
+                for a, c in zip(tour, tour[1:] + tour[:1])]
         res.append({"key": key, "name": name, "length": r["length"], "history": r["history"],
                     "stable_iter": r["stable_iter"], "ms": ms,
                     "tour": tour, "tour_names": [w.points.iloc[i]["name"] for i in tour],
-                    "path": path})
+                    "legs": legs})
     base = next((r["length"] for r in res if r["key"] == "aco"), None)
     for r in res:
         r["vs_std_pct"] = (base - r["length"]) / base * 100 if base else None
@@ -201,7 +200,7 @@ def api_simulate():
     if not calls:
         return jsonify({"error": "No calls in this window. Pick another day or hours."}), 400
     methods = b.get("methods", METHODS)
-    replay = b.get("replay_method", "warm_er")
+    replay = b.get("replay_method", "warm_er_aco")
     p = params_from(b)
     carry = float(b.get("carry", 0.5))
     seed = int(b.get("seed", 0))
