@@ -1,0 +1,24 @@
+problem,method,median_ms,note,time_vs_aco_pct
+TSP 30 nodes,ACO standard,398.09234999120235,measured,0.0
+TSP 30 nodes,ER-ACO g=1,420.28755007777363,measured,5.575389752418447
+TSP 30 nodes,ER-ACO best g=10,435.1810999214649,measured,9.31661960625021
+Dispatch 3x5,Brute force,216.58325009047985,measured,
+Dispatch 3x5,ACO standard,110.80615012906492,measured,0.0
+Dispatch 3x5,ER-ACO g=1,117.36495012883097,measured,5.919166031963474
+Dispatch 3x5,ER-ACO best g=10,110.45459995511919,measured,-0.31726594014523934
+Dispatch 5x10,ACO standard,245.27680012397468,measured,0.0
+Dispatch 5x10,ER-ACO g=1,278.4104999154806,measured,13.50869702098143
+Dispatch 5x10,ER-ACO best g=10,266.2791999755427,measured,8.562733956473846
+Dispatch 5x10,Brute force,263208810873.84705,estimated: 3.5e+13 plans,
+Dispatch 6x15,ACO standard,397.42119994480163,measured,0.0
+Dispatch 6x15,ER-ACO g=1,424.80054998304695,measured,6.889252521518241
+Dispatch 6x15,ER-ACO best g=10,453.212850028649,measured,14.038418205067149
+Dispatch 6x15,Brute force,4.566733978030131e+21,estimated: 6.1e+23 plans,
+Dispatch 8x20,ACO standard,670.9984500193968,measured,0.0
+Dispatch 8x20,ER-ACO g=1,751.9511500140652,measured,12.064513709730363
+Dispatch 8x20,ER-ACO best g=10,724.5052501093596,measured,7.974206212907942
+Dispatch 8x20,Brute force,2.083347441417896e+34,estimated: 2.8e+36 plans,
+"Dynamic, per event (200/day)",ACO cold start,19.863017939544882,measured,2.242157328480565
+"Dynamic, per event (200/day)",ER-ACO cold start,21.207975179356865,measured,9.165140035915309
+"Dynamic, per event (200/day)",ACO warm start,19.427424517001896,measured,0.0
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,21.120951215043657,measured,8.717196129418348

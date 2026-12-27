@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER-ACO Ambulance Dispatching · Kota Yogyakarta</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%2314A39A%27/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <div class="title">ER-ACO Ambulance Dispatching</div>
+      <div class="subtitle">Kota Yogyakarta · KKPM project</div>
+    </div>
+  </div>
+  <nav id="tabs">
+    <button data-tab="overview" class="active">1 · Data &amp; Map</button>
+    <button data-tab="tsp">2 · Routing (TSP)</button>
+    <button data-tab="dispatch">3 · Dispatch snapshot</button>
+    <button data-tab="sim">4 · Dynamic simulation</button>
+    <button data-tab="results">5 · Experiment results</button>
+  </nav>
+  <div id="source" class="source"></div>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <!-- ============ OVERVIEW ============ -->
+    <section class="panel" data-panel="overview">
+      <h2>Dataset</h2>
+      <p class="hint">Real places and roads, with simulated emergency calls. Settings are in <code>config.yaml</code>.</p>
+      <h3>Data sources</h3>
+      <div id="ov-sources" class="sources"></div>
+      <h3>Dataset size</h3>
+      <div id="ov-kpis" class="kpis"></div>
+      <h3>Map layers</h3>
+      <label><input type="checkbox" id="ly-fac" checked> Health facilities</label>
+      <label><input type="checkbox" id="ly-bases" checked> Ambulance bases</label>
+      <label><input type="checkbox" id="ly-demand" checked> Call demand points</label>
+      <h3>Assumptions</h3>
+      <p class="hint">Values we chose because no local PSC 119 records are public.</p>
+      <div id="ov-assump" class="assump"></div>
+    </section>
+
+    <!-- ============ TSP ============ -->
+    <section class="panel hidden" data-panel="tsp">
+      <h2>Routing · TSP-Yogya</h2>
+      <p class="hint"><b>The problem.</b> Travelling Salesman Problem: start at PSC 119, visit every health facility exactly once, and return to the start with the shortest total travel time. Call locations are not part of this tour.</p>
+      <p class="hint"><b>What it checks.</b> Whether fading noise helps ants find a shorter route on real Yogyakarta roads, using the same kind of problem as the ER-ACO paper. It is an algorithm test, not a real ambulance trip.</p>
+      <label>Method
+        <select id="tsp-method">
+          <option value="all">Compare all three</option>
+          <option value="aco">ACO standard</option>
+          <option value="er1">ER-ACO, γ = 1</option>
+          <option value="best">ER-ACO, optimal γ</option>
+        </select>
+      </label>
+      <p class="mdesc" id="tsp-mdesc"></p>
+            <label>Node set
+        <select id="tsp-set">
+          <option value="all">All facilities</option>
+          <option value="puskesmas">PSC + RSUD + puskesmas (20 nodes)</option>
+        </select>
+      </label>
+      <button class="run" id="tsp-run">Run TSP</button>
+    </section>
+
+    <!-- ============ DISPATCH ============ -->
+    <section class="panel hidden" data-panel="dispatch">
+      <h2>Dispatch snapshot</h2>
+      <p class="hint"><b>The problem.</b> Freeze one moment: some calls are waiting, and some ambulances are free while others are still busy. Decide which ambulance serves which call, and in what order.</p>
+      <p class="hint"><b>What it checks.</b> Which method finds the plan with the lowest cost, where cost = Σ urgency weight × response time. For 3×5, brute force tries all 29,160 plans and gives the true optimum. Larger sizes have too many plans (5×10 already has about 35 trillion).</p>
+      <label>Method
+        <select id="dp-method">
+          <option value="all">Compare all three</option>
+          <option value="aco">ACO standard</option>
+          <option value="er1">ER-ACO, γ = 1</option>
+          <option value="best">ER-ACO, optimal γ</option>
+        </select>
+      </label>
+      <p class="mdesc" id="dp-mdesc"></p>
+            <label>Size <select id="dp-size"></select></label>
+      <label>Instance <select id="dp-inst"></select></label>
+      <button class="run" id="dp-run">Solve snapshot</button>
+    </section>
+
+    <!-- ============ SIM ============ -->
+    <section class="panel hidden" data-panel="sim">
+      <h2>Dynamic simulation</h2>
+      <p class="hint"><b>The problem.</b> Calls keep arriving during the day. Each time a call arrives or an ambulance becomes free (an <i>event</i>), the plan is made again. Only free ambulances are sent; the rest of the plan can still change.</p>
+      <p class="hint"><b>What it checks.</b> Whether remembering earlier plans (<i>warm start</i>) and adding fading noise (<i>ER-ACO</i>) give faster responses over a whole period.</p>
+      <label>Method
+        <select id="sim-method"></select>
+      </label>
+      <div class="mdesc" id="sim-mdesc"></div>
+            <label>Day <select id="sim-day"></select></label>
+      <div class="row">
+        <label>Start hour <input type="number" id="sim-start" value="16" min="0" max="23"></label>
+        <label>Hours <input type="number" id="sim-hours" value="4" min="1" max="24"></label>
+      </div>
+      <div class="row">
+        <label>Iterations / event <input type="number" id="sim-iter" value="30" min="5" max="200"></label>
+        <label>Carry-over <input type="number" id="sim-carry" value="0.5" min="0" max="1" step="0.1"></label>
+      </div>
+      <label id="sim-replay-row">Show decisions and replay for
+        <select id="sim-replay"></select>
+      </label>
+      <button class="run" id="sim-run">Run simulation</button>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="panel hidden" data-panel="results">
+      <h2>Experiment results</h2>
+      <p class="hint">Averages over many runs from <code>python scripts/run_experiments.py</code>. Each experiment shows the results, the statistical test and what it means.</p>
+      <h3>How to read the tests</h3>
+      <div class="hint">
+        <p><b>Wilcoxon signed-rank test:</b> used when both methods solved the same instances or days (E3, E5).</p>
+        <p><b>Mann-Whitney U test:</b> used for independent runs of one problem (E2).</p>
+        <p><b>p (Holm):</b> p-value corrected for making several comparisons. Below 0.05 = a significant difference.</p>
+        <p><b>Effect:</b> from −1 to 1. Positive = method A is better; near 0 = no real difference.</p>
+      </div>
+      <button class="run" id="res-run">Refresh results</button>
+    </section>
+
+    <!-- ============ shared parameters ============ -->
+    <section class="panel params" id="params">
+      <label id="gamma-row">Optimal γ <input type="number" id="p-gamma" value="5" step="1" min="0"></label>
+      <p class="hint" id="gamma-note"></p>
+      <details>
+        <summary>Advanced ACO settings</summary>
+        <div class="row">
+          <label>Ants <input type="number" id="p-ants" value="20" min="2"></label>
+          <label id="iter-row">Iterations <input type="number" id="p-iter" value="100" min="5"></label>
+        </div>
+        <div class="row">
+          <label>α <input type="number" id="p-alpha" value="1" step="0.5"></label>
+          <label>β <input type="number" id="p-beta" value="2" step="0.5"></label>
+          <label>ρ <input type="number" id="p-rho" value="0.1" step="0.05" min="0" max="1"></label>
+        </div>
+        <label>Seed <input type="number" id="p-seed" value="0"></label>
+        <label><input type="checkbox" id="p-norm" checked> Normalise τ and η to [0,1]</label>
+      </details>
+    </section>
+  </aside>
+
+  <section id="content">
+    <div id="map"></div>
+    <div id="output"></div>
+  </section>
+</main>
+
+<div id="busy" class="hidden"><div class="spinner"></div><div id="busy-msg">Running…</div></div>
+
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

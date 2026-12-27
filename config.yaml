@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------------
+# Data generation settings. Values marked ASSUMPTION are placeholders: replace them
+# with real figures when you have them and state them in the report.
+# ---------------------------------------------------------------------------------
+seed: 42
+
+area:
+  place: "Kota Yogyakarta, Daerah Istimewa Yogyakarta, Indonesia"
+  # city extent (south, west, north, east): used to filter facilities outside the city
+  bbox: [-7.840, 110.340, -7.760, 110.412]
+  network_type: drive
+  # Travel time per edge = length / speed of its OSM road type (highway=*), then Dijkstra
+  # on the OSMnx graph. Speeds below are ASSUMPTIONS (km/h); OSM maxspeed tags are ignored
+  # so every speed in the model comes from this table. *_link roads use their parent type.
+  speed_by_road_type:
+    motorway: 60
+    trunk: 50
+    primary: 40
+    secondary: 35
+    tertiary: 30
+    unclassified: 25
+    residential: 20
+    living_street: 10
+    service: 15
+  default_speed: 20              # any road type not listed above
+  traffic_factor: 1.0            # optional extra multiplier on all travel times (1.0 = off)
+
+facilities:
+  manual_csv: data/manual/facilities_manual.csv   # PSC 119, general hospitals, 18 puskesmas
+  include_osm_hospitals: false                    # true = also add every OSM amenity=hospital (includes clinics, duplicates)
+
+demand:
+  n_points: 400                  # candidate call locations snapped to the road network
+  population_csv: data/manual/kelurahan_population.csv   # optional; kelurahan -> kemantren population (Disdukcapil 2026)
+  kelurahan_admin_level: "7"     # OSM admin level of kelurahan in Indonesia
+
+fleet:
+  n_ambulances: 8                # ASSUMPTION: total fleet on duty
+  fixed:                         # pinned bases, the rest spread over puskesmas
+    - {name_contains: "PSC 119", count: 2}
+    - {name_contains: "RSUD Kota", count: 1}
+
+calls:
+  normal_days: 30
+  calls_per_day: 30              # ASSUMPTION: all PSC 119 call types, not only accidents
+  # Peak demand levels (calls/day), ASSUMPTION: stress scenarios so queues actually form.
+  peak_levels: [150, 200, 250]
+  test_days: 30                  # per level: compared in E5 (one day = one pair in the Wilcoxon test)
+  tune_days: 10                  # per level: used only to choose gamma, never in the comparison
+  # relative call intensity per hour 00..23 (normalised automatically)  ASSUMPTION
+  hourly_profile: [2, 1.5, 1, 1, 1, 1.5, 3, 5, 6, 5, 4.5, 4.5, 5, 5, 4.5, 5, 6, 7, 7, 6, 5, 4, 3, 2.5]
+  urgency_share:                 # ASSUMPTION: replace with NYC EMS Incident Dispatch shares
+    Kritis: 0.25
+    Tinggi: 0.35
+    Sedang: 0.40
+  urgency_weight: {Kritis: 3, Tinggi: 2, Sedang: 1}
+  on_scene_mean_min: 15
+  on_scene_sd_min: 5
+  handover_min: 10
+
+snapshots:                       # static Dispatch-Yogya instances (E3, E4)
+  sizes: [[3, 5], [5, 10], [6, 15], [8, 20]]
+  per_size: 30                   # compared in E3 (one instance = one pair in the Wilcoxon test)
+  tune_per_size: 10              # used only to choose gamma
+  max_wait_min: 10
+  busy_share: 0.3                # share of ambulances still busy in a snapshot

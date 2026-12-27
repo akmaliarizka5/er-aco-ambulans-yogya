@@ -1,0 +1,201 @@
+problem,method,ms
+TSP 30 nodes,ACO standard,416.8549000751227
+TSP 30 nodes,ER-ACO g=1,466.18029987439513
+TSP 30 nodes,ER-ACO best g=10,470.32690001651645
+Dispatch 3x5,Brute force,237.08430002443492
+Dispatch 3x5,ACO standard,111.37820011936128
+Dispatch 3x5,ER-ACO g=1,123.4935000538826
+Dispatch 3x5,ER-ACO best g=10,112.52389987930655
+Dispatch 5x10,ACO standard,282.79990004375577
+Dispatch 5x10,ER-ACO g=1,298.91319992020726
+Dispatch 5x10,ER-ACO best g=10,269.3070999812335
+Dispatch 6x15,ACO standard,391.1506999284029
+Dispatch 6x15,ER-ACO g=1,712.3080000746995
+Dispatch 6x15,ER-ACO best g=10,477.4643999990076
+Dispatch 8x20,ACO standard,710.8669001609087
+Dispatch 8x20,ER-ACO g=1,685.047399951145
+Dispatch 8x20,ER-ACO best g=10,667.28450008668
+"Dynamic, per event (200/day)",ACO cold start,66.3294252998399
+"Dynamic, per event (200/day)",ER-ACO cold start,70.64056966003825
+"Dynamic, per event (200/day)",ACO warm start,60.4894909192808
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,66.64819078755447
+TSP 30 nodes,ACO standard,324.0517000667751
+TSP 30 nodes,ER-ACO g=1,372.1555001102388
+TSP 30 nodes,ER-ACO best g=10,438.7554998975247
+Dispatch 3x5,Brute force,216.41880017705262
+Dispatch 3x5,ACO standard,115.95909995958209
+Dispatch 3x5,ER-ACO g=1,116.58870009705424
+Dispatch 3x5,ER-ACO best g=10,96.91950003616512
+Dispatch 5x10,ACO standard,245.54470018483698
+Dispatch 5x10,ER-ACO g=1,214.08799989148974
+Dispatch 5x10,ER-ACO best g=10,210.18039993941784
+Dispatch 6x15,ACO standard,346.8216999899596
+Dispatch 6x15,ER-ACO g=1,418.4115999378264
+Dispatch 6x15,ER-ACO best g=10,408.5947999265045
+Dispatch 8x20,ACO standard,696.7216001357883
+Dispatch 8x20,ER-ACO g=1,678.9371999911964
+Dispatch 8x20,ER-ACO best g=10,679.6877000015229
+"Dynamic, per event (200/day)",ACO cold start,12.963731238414766
+"Dynamic, per event (200/day)",ER-ACO cold start,14.62195936619537
+"Dynamic, per event (200/day)",ACO warm start,12.40791719101253
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,14.31029687228147
+TSP 30 nodes,ACO standard,398.1964001432061
+TSP 30 nodes,ER-ACO g=1,404.38990015536547
+TSP 30 nodes,ER-ACO best g=10,380.38709992542863
+Dispatch 3x5,Brute force,192.8197001107037
+Dispatch 3x5,ACO standard,95.6579998601228
+Dispatch 3x5,ER-ACO g=1,90.11860005557537
+Dispatch 3x5,ER-ACO best g=10,91.85729990713298
+Dispatch 5x10,ACO standard,205.23509988561273
+Dispatch 5x10,ER-ACO g=1,244.25220000557601
+Dispatch 5x10,ER-ACO best g=10,220.69510002620518
+Dispatch 6x15,ACO standard,431.4812000375241
+Dispatch 6x15,ER-ACO g=1,428.1426998786628
+Dispatch 6x15,ER-ACO best g=10,375.4592000041157
+Dispatch 8x20,ACO standard,623.4324998222291
+Dispatch 8x20,ER-ACO g=1,671.9172999728471
+Dispatch 8x20,ER-ACO best g=10,771.2387000210583
+"Dynamic, per event (200/day)",ACO cold start,13.648579991422594
+"Dynamic, per event (200/day)",ER-ACO cold start,16.618351422117225
+"Dynamic, per event (200/day)",ACO warm start,16.74305856493967
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,18.45338857466621
+TSP 30 nodes,ACO standard,471.2555001024157
+TSP 30 nodes,ER-ACO g=1,455.05809993483126
+TSP 30 nodes,ER-ACO best g=10,436.773199820891
+Dispatch 3x5,Brute force,203.58939981088042
+Dispatch 3x5,ACO standard,111.40989977866411
+Dispatch 3x5,ER-ACO g=1,111.11820000223815
+Dispatch 3x5,ER-ACO best g=10,112.4456999823451
+Dispatch 5x10,ACO standard,262.1150999329984
+Dispatch 5x10,ER-ACO g=1,309.8789998330176
+Dispatch 5x10,ER-ACO best g=10,312.15599994175136
+Dispatch 6x15,ACO standard,486.22060008347034
+Dispatch 6x15,ER-ACO g=1,456.0875000897795
+Dispatch 6x15,ER-ACO best g=10,435.75519998557866
+Dispatch 8x20,ACO standard,679.2280001100153
+Dispatch 8x20,ER-ACO g=1,813.1508000660688
+Dispatch 8x20,ER-ACO best g=10,718.9085001591593
+"Dynamic, per event (200/day)",ACO cold start,17.60274382014695
+"Dynamic, per event (200/day)",ER-ACO cold start,19.29438629902083
+"Dynamic, per event (200/day)",ACO warm start,16.60279607657637
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,19.42444930797162
+TSP 30 nodes,ACO standard,339.68760003335774
+TSP 30 nodes,ER-ACO g=1,398.8936000969261
+TSP 30 nodes,ER-ACO best g=10,382.2307998780161
+Dispatch 3x5,Brute force,180.9813000727445
+Dispatch 3x5,ACO standard,102.49540000222623
+Dispatch 3x5,ER-ACO g=1,121.57369987107813
+Dispatch 3x5,ER-ACO best g=10,109.24099991098046
+Dispatch 5x10,ACO standard,249.99699997715652
+Dispatch 5x10,ER-ACO g=1,287.26319991983473
+Dispatch 5x10,ER-ACO best g=10,246.68950005434453
+Dispatch 6x15,ACO standard,385.84140012972057
+Dispatch 6x15,ER-ACO g=1,385.2420998737216
+Dispatch 6x15,ER-ACO best g=10,448.4667000360787
+Dispatch 8x20,ACO standard,663.6985999066383
+Dispatch 8x20,ER-ACO g=1,735.2665001526475
+Dispatch 8x20,ER-ACO best g=10,714.7631999105215
+"Dynamic, per event (200/day)",ACO cold start,52.058775322856725
+"Dynamic, per event (200/day)",ER-ACO cold start,54.59406234130457
+"Dynamic, per event (200/day)",ACO warm start,51.35611248842906
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,52.849458036139424
+TSP 30 nodes,ACO standard,430.57309999130666
+TSP 30 nodes,ER-ACO g=1,414.83830008655787
+TSP 30 nodes,ER-ACO best g=10,424.25870010629296
+Dispatch 3x5,Brute force,196.47550000809133
+Dispatch 3x5,ACO standard,114.21200004406273
+Dispatch 3x5,ER-ACO g=1,125.51639997400343
+Dispatch 3x5,ER-ACO best g=10,93.31579995341599
+Dispatch 5x10,ACO standard,225.52209999412298
+Dispatch 5x10,ER-ACO g=1,279.14969995617867
+Dispatch 5x10,ER-ACO best g=10,262.3010000679642
+Dispatch 6x15,ACO standard,432.03600007109344
+Dispatch 6x15,ER-ACO g=1,509.6754999831319
+Dispatch 6x15,ER-ACO best g=10,458.55789980851114
+Dispatch 8x20,ACO standard,629.2791999876499
+Dispatch 8x20,ER-ACO g=1,768.6357998754829
+Dispatch 8x20,ER-ACO best g=10,753.8398001343012
+"Dynamic, per event (200/day)",ACO cold start,73.06238071409514
+"Dynamic, per event (200/day)",ER-ACO cold start,75.21409999843641
+"Dynamic, per event (200/day)",ACO warm start,74.37432287765824
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,76.09517141688792
+TSP 30 nodes,ACO standard,374.3104001041502
+TSP 30 nodes,ER-ACO g=1,496.21160002425313
+TSP 30 nodes,ER-ACO best g=10,457.2594000492245
+Dispatch 3x5,Brute force,227.00989991426468
+Dispatch 3x5,ACO standard,105.20919994451106
+Dispatch 3x5,ER-ACO g=1,114.49359985999763
+Dispatch 3x5,ER-ACO best g=10,114.0536000020802
+Dispatch 5x10,ACO standard,250.72530005127192
+Dispatch 5x10,ER-ACO g=1,255.27610001154244
+Dispatch 5x10,ER-ACO best g=10,280.0047998316586
+Dispatch 6x15,ACO standard,355.8062999509275
+Dispatch 6x15,ER-ACO g=1,455.11250011622906
+Dispatch 6x15,ER-ACO best g=10,463.18600000813603
+Dispatch 8x20,ACO standard,653.6433999426663
+Dispatch 8x20,ER-ACO g=1,662.9590999800712
+Dispatch 8x20,ER-ACO best g=10,689.459300134331
+"Dynamic, per event (200/day)",ACO cold start,11.027158213668127
+"Dynamic, per event (200/day)",ER-ACO cold start,10.687304483448614
+"Dynamic, per event (200/day)",ACO warm start,10.551371234186897
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,12.889696997520861
+TSP 30 nodes,ACO standard,397.9882998391986
+TSP 30 nodes,ER-ACO g=1,410.27799993753433
+TSP 30 nodes,ER-ACO best g=10,528.502400033176
+Dispatch 3x5,Brute force,230.9593998361379
+Dispatch 3x5,ACO standard,116.93289992399514
+Dispatch 3x5,ER-ACO g=1,118.1412001606077
+Dispatch 3x5,ER-ACO best g=10,111.66819999925792
+Dispatch 5x10,ACO standard,219.32090003974736
+Dispatch 5x10,ER-ACO g=1,280.08779999800026
+Dispatch 5x10,ER-ACO best g=10,266.73079980537295
+Dispatch 6x15,ACO standard,403.69169996120036
+Dispatch 6x15,ER-ACO g=1,420.65949994139373
+Dispatch 6x15,ER-ACO best g=10,457.95900002121925
+Dispatch 8x20,ACO standard,626.7045000568032
+Dispatch 8x20,ER-ACO g=1,776.0361998807639
+Dispatch 8x20,ER-ACO best g=10,730.1020000595599
+"Dynamic, per event (200/day)",ACO cold start,13.291549158550925
+"Dynamic, per event (200/day)",ER-ACO cold start,14.253718656156275
+"Dynamic, per event (200/day)",ACO warm start,12.322899997876636
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,13.49482203486486
+TSP 30 nodes,ACO standard,423.543700017035
+TSP 30 nodes,ER-ACO g=1,425.7368000689894
+TSP 30 nodes,ER-ACO best g=10,432.6766000594944
+Dispatch 3x5,Brute force,223.75150001607835
+Dispatch 3x5,ACO standard,110.23410013876855
+Dispatch 3x5,ER-ACO g=1,119.94159989990294
+Dispatch 3x5,ER-ACO best g=10,98.41989981941879
+Dispatch 5x10,ACO standard,245.00890006311238
+Dispatch 5x10,ER-ACO g=1,277.67129987478256
+Dispatch 5x10,ER-ACO best g=10,266.59999997355044
+Dispatch 6x15,ACO standard,404.4227998238057
+Dispatch 6x15,ER-ACO g=1,401.0441000573337
+Dispatch 6x15,ER-ACO best g=10,470.69670003838837
+Dispatch 8x20,ACO standard,678.2983001321554
+Dispatch 8x20,ER-ACO g=1,846.2412999942899
+Dispatch 8x20,ER-ACO best g=10,789.1061999835074
+"Dynamic, per event (200/day)",ACO cold start,22.12329205894281
+"Dynamic, per event (200/day)",ER-ACO cold start,23.1215640596929
+"Dynamic, per event (200/day)",ACO warm start,22.111790469064125
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,22.817453122115694
+TSP 30 nodes,ACO standard,391.38190005905926
+TSP 30 nodes,ER-ACO g=1,452.36500003375113
+TSP 30 nodes,ER-ACO best g=10,433.5890000220388
+Dispatch 3x5,Brute force,216.74770000390708
+Dispatch 3x5,ACO standard,98.1370999943465
+Dispatch 3x5,ER-ACO g=1,107.4997999239713
+Dispatch 3x5,ER-ACO best g=10,113.57340007089078
+Dispatch 5x10,ACO standard,244.33359992690384
+Dispatch 5x10,ER-ACO g=1,271.8984999228269
+Dispatch 5x10,ER-ACO best g=10,265.958399977535
+Dispatch 6x15,ACO standard,387.39629997871816
+Dispatch 6x15,ER-ACO g=1,421.4584000874311
+Dispatch 6x15,ER-ACO best g=10,441.01740000769496
+Dispatch 8x20,ACO standard,702.1900000981987
+Dispatch 8x20,ER-ACO g=1,776.1319999117404
+Dispatch 8x20,ER-ACO best g=10,806.8325000349432
+"Dynamic, per event (200/day)",ACO cold start,23.398784860601705
+"Dynamic, per event (200/day)",ER-ACO cold start,23.692107593612462
+"Dynamic, per event (200/day)",ACO warm start,22.229777610819063
+"Dynamic, per event (200/day)",ER-ACO warm + re-ignite,23.98111211897975

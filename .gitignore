@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloads and local copies
+data/osm_cache/
+data/processed_backup_*/
+results/quick/
+
+# proposal drafts: contain student names and IDs
+docs/Proposal_*
+
+# Office lock files
+~$*
